@@ -1,0 +1,49 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Username</label><br>
+    <input type="text" formControlName="username">
+    <div *ngIf="f['username'].touched && f['username'].errors">
+      Username is required
+    </div>
+  </div>
+  <br>
+  <div>
+    <label>Email</label><br>
+    <input type="email" formControlName="email">
+    <div *ngIf="f['email'].touched && f['email'].errors">
+      <span *ngIf="f['email'].errors?.['required']">
+        Email is required
+      </span>
+      <span *ngIf="f['email'].errors?.['invalidGmail']">
+        Must end with @gmail.com
+      </span>
+    </div>
+  </div>
+  <br>
+  <div>
+    <label>Password</label><br>
+    <input type="password" formControlName="password">
+    <div *ngIf="f['password'].touched && f['password'].errors">
+      <span *ngIf="f['password'].errors?.['required']">
+        Password is required
+      </span>
+      <span *ngIf="f['password'].errors?.['noNumber']">
+        Password must contain a number
+      </span>
+    </div>
+  </div>
+  <br>
+  <div>
+    <input type="checkbox" formControlName="olderThan16">
+    Older than 16
+  </div>
+  <br>
+  <div>
+    <input type="checkbox" formControlName="agreedToTerms">
+    Agree Terms and Conditions
+  </div>
+  <br>
+  <button type="submit" [disabled]="submitDisabled">
+    Signup
+  </button>
+</form>
